@@ -23,7 +23,12 @@ import { runStartup, startupSteps } from './startup.ts';
 import { detailOf, messageOf } from './errors.ts';
 import { type PluginContext } from './context.ts';
 
+/** The commit this build was made from, which rollup.config.mjs defines. */
+declare const BUILD_ID: string;
+
 const logger = streamDeck.logger.createScope('plugin');
+
+logger.info(`Build ${BUILD_ID}`);
 
 // A game is running, so an unexpected error is logged and the plugin
 // carries on. Stream Deck's own handler logs only the first one, and

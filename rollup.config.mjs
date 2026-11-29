@@ -9,6 +9,7 @@ import typescript from '@rollup/plugin-typescript';
 import path from 'node:path';
 import url from 'node:url';
 
+import { buildId } from './scripts/build-id.mjs';
 import { DESCRIPTIONS_FILE, syncTooltips } from './scripts/sync-tooltips.mjs';
 import { buildLogo } from './scripts/build-logo.mjs';
 import { buildProfiles } from './scripts/build-profiles.mjs';
@@ -65,6 +66,13 @@ const config = {
     }),
     commonjs(),
     !isWatching && terser(),
+    {
+      // Defines the BUILD_ID that src/plugin.ts logs. This runs after
+      // plugin-files has written its files, so a tracked file the build
+      // changed marks the build as modified.
+      name: 'build-id',
+      intro: () => `const BUILD_ID = ${JSON.stringify(buildId())};`
+    },
     {
       // Stream Deck reads the bundle as an ES module
       name: 'emit-module-package-file',
