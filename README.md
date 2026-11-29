@@ -285,6 +285,8 @@ The plugin writes a log of its connection and anything that goes wrong to:
 | macOS | `~/Library/Application Support/com.elgato.StreamDeck/Plugins/com.rcrderby.crg-streamdeck.sdPlugin/logs/` |
 | Windows | `%appdata%\Elgato\StreamDeck\Plugins\com.rcrderby.crg-streamdeck.sdPlugin\logs\` |
 
+Each time the plugin starts, it logs the Git commit it was built from, such as `Build 5b9e058`.  A build with uncommitted changes ends in `-modified`, and a build made without Git says `unknown`.
+
 | `Connection` button label | What it means |
 | ------------ | ------------- |
 | `NO CRG`, and every button is dimmed | The plugin cannot reach CRG.  Check the `CRG URL` setting on a `CRG Connection` button, and confirm CRG is running and reachable from this computer.  The plugin keeps retrying on its own. |
