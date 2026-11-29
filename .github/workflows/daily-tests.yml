@@ -1,0 +1,28 @@
+---
+# Run the test workflow on main every day
+# https://docs.github.com/actions/how-tos/reuse-automations/reuse-workflows
+
+# Name of the action
+name: Daily Tests
+
+# Events that trigger the action
+# Dependabot auto-merges don't start the push event on main, so this
+# tests updates that merged separately together, and audits the lockfile
+# for new advisories
+on:
+  # The time is in UTC, and isn't on the hour, when GitHub is most likely
+  # to delay scheduled runs
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # GitHub disables a scheduled workflow after 60 days without activity
+  # in the repository. The schedule is kept out of the test workflow so
+  # GitHub can't disable the checks a PR needs before it merges
+  daily-tests:
+    name: Daily Tests
+    uses: ./.github/workflows/tests.yml
