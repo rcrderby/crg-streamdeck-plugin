@@ -11,23 +11,43 @@ updates:
     schedule:
       interval: monthly
     groups:
-      # One pull request per run, so related action bumps are reviewed
-      # and merged together
+      # Minor and patch bumps share one PR per run, so they
+      # are checked and merged together
       github-actions:
         patterns:
           - '*'
+        # Routine updates only: each major update gets its own PR,
+        # so a PR that needs manual review doesn't inhibit updates
+        # that auto-merge
+        update-types: [minor, patch]
 
-  # The plugin's runtime and build packages
+  # The plugin's runtime and build packages. package.json overrides the
+  # zod that @elgato/utils installs, since every release of it asks for
+  # zod 3 and only zod 4 has the fix for GHSA-mrhx-c7xc-m3w5. Remove the
+  # override when @elgato/utils accepts zod 4
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
     groups:
+      # The development and runtime groups cover routine updates only.
+      # Each major update gets its own PR, as it does above.
       # Build and lint packages move together and are not shipped
       development:
         dependency-type: development
+        update-types: [minor, patch]
       runtime:
         dependency-type: production
+        update-types: [minor, patch]
+      # This group covers updates Dependabot raises for a security alert.
+      # All of those fixes go in one PR, including majors, since the
+      # test workflow audits the entire lockfile and fixes raised
+      # separately would each fail on the advisories the others fix.
+      # If the PR includes a major update, it must be merged manually
+      security:
+        applies-to: security-updates
+        patterns:
+          - '*'
     ignore:
       # The linting packages track the versions Super Linter bundles, so
       # the editor and CI evaluate the same rules (see D13). Raise these
