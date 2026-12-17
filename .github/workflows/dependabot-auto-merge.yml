@@ -6,9 +6,10 @@
 name: Dependabot Auto-merge
 
 # Events that trigger the action
-# 'pull_request_target' runs with a token that can enable auto-merge,
-# which the 'pull_request' token on a Dependabot branch cannot do
-on: pull_request_target
+# A Dependabot branch's 'pull_request' token is read-only unless the
+# permissions below request more access. GitHub blocks 'pull_request_target' on
+# public repositories unless an Actions policy allows it
+on: pull_request
 
 # Enabling auto-merge is the only write this workflow needs
 permissions:
@@ -18,8 +19,9 @@ permissions:
 jobs:
   auto-merge:
     name: Auto-merge
-    # Nothing from the pull request is checked out or run, so the only
-    # thing this workflow trusts is the identity of its author. The
+    # Nothing from the pull request is checked out or run, and a fork's
+    # pull request gets a read-only token, so the only thing this
+    # workflow trusts is the identity of its author. The
     # author is read from the pull request itself, since the actor is
     # whoever caused this run and Dependabot can be made to act on a
     # pull request somebody else opened
