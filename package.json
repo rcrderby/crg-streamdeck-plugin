@@ -23,8 +23,8 @@
     "install-plugin": "scripts/install-plugin.sh"
   },
   "dependencies": {
-    "@elgato/streamdeck": "^3.0.6",
-    "ws": "^8.23.0"
+    "@elgato/streamdeck": "^3.0.8",
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "@elgato/cli": "^1.10.5",
