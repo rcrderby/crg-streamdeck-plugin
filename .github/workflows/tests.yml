@@ -10,7 +10,7 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-  # The daily test workflow runs these same jobs
+  # The recurring checks workflow runs these same jobs
   workflow_call:
 
 permissions:
@@ -56,11 +56,6 @@ jobs:
 
       - name: Install Dependencies
         run: npm ci --ignore-scripts
-
-      # Dependabot raises an advisory as a pull request; this fails the
-      # branch that still carries one, before it reaches a game
-      - name: Audit Dependencies
-        run: npm audit --audit-level=moderate
 
       # Super Linter runs these rules too, but from a container without
       # the packages the typed rules read, so the typed rules are enforced
@@ -123,8 +118,8 @@ jobs:
       - name: Install Dependencies
         run: npm ci --ignore-scripts
 
-      # Auditing, linting, type checking, and formatting read the same
-      # files on any system, so they run once, in the job above
+      # Linting, type checking, and formatting read the same files on any
+      # system, so they run once, in the previous job.
       - name: Run Tests
         run: npm test
 

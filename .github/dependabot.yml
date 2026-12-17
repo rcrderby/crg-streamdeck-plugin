@@ -39,15 +39,14 @@ updates:
       runtime:
         dependency-type: production
         update-types: [minor, patch]
-      # This group covers updates Dependabot raises for a security alert.
-      # All of those fixes go in one PR, including majors, since the
-      # test workflow audits the entire lockfile and fixes raised
-      # separately would each fail on the advisories the others fix.
-      # If the PR includes a major update, it must be merged manually
+      # This group covers updates Dependabot raises for a security alert,
+      # as they are published rather than monthly. Each major update gets
+      # its own PR. This does not prevent other fixes from auto-merging
       security:
         applies-to: security-updates
         patterns:
           - '*'
+        update-types: [minor, patch]
     ignore:
       # The linting packages track the versions Super Linter bundles, so
       # the editor and CI evaluate the same rules (see D13). Raise these
